@@ -1,0 +1,48 @@
+<div class="admin-page-header">
+  <h1><%= project.new_record? ? "New Project" : "Edit Project" %></h1>
+</div>
+
+<%= form_with model: [:admin, project], class: "admin-form" do |f| %>
+  <% if project.errors.any? %>
+    <div class="form-errors">
+      <% project.errors.each do |e| %><p><%= e.full_message %></p><% end %>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :title %>
+    <%= f.text_field :title, placeholder: "Project name" %>
+  </div>
+
+  <div class="field field--row">
+    <div>
+      <%= f.label :url, "Live URL" %>
+      <%= f.url_field :url, placeholder: "https://" %>
+    </div>
+    <div>
+      <%= f.label :github_url, "GitHub URL" %>
+      <%= f.url_field :github_url, placeholder: "https://github.com/..." %>
+    </div>
+  </div>
+
+  <div class="field field--row">
+    <div>
+      <%= f.label :position, "Sort order" %>
+      <%= f.number_field :position, placeholder: "1" %>
+    </div>
+    <div class="field-checkbox">
+      <%= f.label :featured %>
+      <%= f.check_box :featured %>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= f.label :description %>
+    <%= f.rich_text_area :description %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit project.new_record? ? "Create project" : "Update project", class: "btn" %>
+    <%= link_to "Cancel", admin_projects_path, class: "btn btn--ghost" %>
+  </div>
+<% end %>

@@ -1,0 +1,58 @@
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <h1>John Rieth</h1>
+      <p class="hero-sub">Research administrator at UCLA Health. Working on housing policy, civic technology, and infrastructure finance in Los Angeles.</p>
+      <div class="hero-links">
+        <%= link_to "Writing →", posts_path, class: "btn" %>
+        <%= link_to "Projects →", projects_path, class: "btn btn--ghost" %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<% if @recent_posts.any? %>
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Recent Writing</h2>
+      <div class="post-list">
+        <% @recent_posts.each do |post| %>
+          <article class="post-item">
+            <time class="post-date"><%= post.published_at.strftime("%B %-d, %Y") %></time>
+            <h3 class="post-title">
+              <%= link_to post.title, post_path(post) %>
+            </h3>
+          </article>
+        <% end %>
+      </div>
+      <%= link_to "All writing →", posts_path, class: "section-more" %>
+    </div>
+  </section>
+<% end %>
+
+<% if @projects.any? %>
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="project-grid">
+        <% @projects.each do |project| %>
+          <div class="project-card">
+            <h3 class="project-title"><%= project.title %></h3>
+            <% if project.description.present? %>
+              <div class="project-desc"><%= project.description.to_plain_text.truncate(120) %></div>
+            <% end %>
+            <div class="project-links">
+              <% if project.url.present? %>
+                <%= link_to "Visit →", project.url, target: "_blank", rel: "noopener" %>
+              <% end %>
+              <% if project.github_url.present? %>
+                <%= link_to "GitHub", project.github_url, target: "_blank", rel: "noopener" %>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <%= link_to "All projects →", projects_path, class: "section-more" %>
+    </div>
+  </section>
+<% end %>

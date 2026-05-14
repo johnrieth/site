@@ -1,0 +1,41 @@
+<div class="admin-page-header">
+  <h1><%= post.new_record? ? "New Post" : "Edit Post" %></h1>
+</div>
+
+<%= form_with model: [:admin, post], class: "admin-form" do |f| %>
+  <% if post.errors.any? %>
+    <div class="form-errors">
+      <% post.errors.each do |e| %>
+        <p><%= e.full_message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :title %>
+    <%= f.text_field :title, placeholder: "Post title" %>
+  </div>
+
+  <div class="field field--row">
+    <div>
+      <%= f.label :slug %>
+      <%= f.text_field :slug, placeholder: "auto-generated-from-title" %>
+      <span class="field-hint">URL: /blog/<em>slug</em></span>
+    </div>
+    <div>
+      <%= f.label :published_at, "Publish date" %>
+      <%= f.datetime_local_field :published_at %>
+      <span class="field-hint">Leave blank to save as draft</span>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= f.label :body %>
+    <%= f.rich_text_area :body %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit post.new_record? ? "Create post" : "Update post", class: "btn" %>
+    <%= link_to "Cancel", admin_posts_path, class: "btn btn--ghost" %>
+  </div>
+<% end %>

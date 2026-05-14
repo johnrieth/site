@@ -1,0 +1,19 @@
+<% content_for :title, "Writing" %>
+
+<div class="container page">
+  <h1 class="page-title">Writing</h1>
+  <% if @posts.any? %>
+    <div class="post-list post-list--full">
+      <% @posts.each do |post| %>
+        <article class="post-item">
+          <time class="post-date"><%= post.published_at.strftime("%B %-d, %Y") %></time>
+          <h2 class="post-title">
+            <%= link_to post.title, post_path(post) %>
+          </h2>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="empty-state">Nothing published yet.</p>
+  <% end %>
+</div>

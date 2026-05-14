@@ -1,0 +1,27 @@
+<% content_for :title, "Projects" %>
+
+<div class="container page">
+  <h1 class="page-title">Projects</h1>
+  <% if @projects.any? %>
+    <div class="project-grid project-grid--full">
+      <% @projects.each do |project| %>
+        <div class="project-card">
+          <h2 class="project-title"><%= project.title %></h2>
+          <% if project.description.present? %>
+            <div class="project-desc rich-text"><%= project.description %></div>
+          <% end %>
+          <div class="project-links">
+            <% if project.url.present? %>
+              <%= link_to "Visit →", project.url, target: "_blank", rel: "noopener" %>
+            <% end %>
+            <% if project.github_url.present? %>
+              <%= link_to "GitHub", project.github_url, target: "_blank", rel: "noopener" %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="empty-state">Coming soon.</p>
+  <% end %>
+</div>

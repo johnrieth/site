@@ -1,0 +1,15 @@
+<% content_for :title, @post.title %>
+<% content_for :description, @post.body.to_plain_text.truncate(160) %>
+
+<article class="container page post-article">
+  <header class="post-header">
+    <time class="post-date"><%= @post.published_at.strftime("%B %-d, %Y") %></time>
+    <h1 class="post-title post-title--large"><%= @post.title %></h1>
+  </header>
+  <div class="post-body rich-text">
+    <%= @post.body %>
+  </div>
+  <footer class="post-footer">
+    <%= link_to "← All writing", posts_path %>
+  </footer>
+</article>

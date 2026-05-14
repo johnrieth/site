@@ -1,0 +1,30 @@
+<div class="admin-page-header">
+  <h1>Projects</h1>
+  <%= link_to "New project", new_admin_project_path, class: "btn" %>
+</div>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>URL</th>
+      <th>Position</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @projects.each do |project| %>
+      <tr>
+        <td><%= project.title %></td>
+        <td><% if project.url.present? %><a href="<%= project.url %>" target="_blank"><%= project.url.gsub(/^https?:\/\//, "") %></a><% end %></td>
+        <td><%= project.position %></td>
+        <td class="actions">
+          <%= link_to "Edit", edit_admin_project_path(project) %>
+          <%= button_to "Delete", admin_project_path(project), method: :delete,
+                data: { turbo_confirm: "Delete \"#{project.title}\"?" },
+                class: "btn-link btn-link--danger" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
